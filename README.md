@@ -44,6 +44,8 @@ func gru_wtr() {
 alias wtr=gru_wtr
 ```
 
+Use: `wtr <options>`
+
 ## Cities
 
 This API works for the following cities in the state of São Paulo:

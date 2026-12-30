@@ -2,7 +2,7 @@ local log = require("util").log
 
 local url = "https://www.dgabc.com.br/Content/Noticias/GerarUltimas/clima-weatherapi.json"
 
-local temp_dir = "/tmp"
+local temp_dir = gru.fs.temp_dir()
 local temp_file = gru.path.join(temp_dir, "gru_weather_cache.json")
 local cache_duration = 60 * 15 -- 15 minutes
 
