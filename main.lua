@@ -12,9 +12,9 @@ local options = {
   filter_tomorrow = args.get_option({ "tomorrow" }),
   filter_today = args.get_option({ "today" }),
   city = args.get_option({ "c", "city" }),
-  skip_cache = args.get_option({ "skip-cache" }),
+  skip_cache = args.get_option({ "skipcache" }),
   benchmark = args.get_option({ "benchmark" }),
-  minimal_display = args.get_option({ "now", "minimal" }),
+  oneline_display = args.get_option({ "oneline" }),
   log = args.get_option({ "log" }, true)
 }
 
@@ -28,8 +28,8 @@ if not city then
   return
 end
 
-if options.minimal_display then
-  prints.minimal_weather_data(city)
+if options.oneline_display then
+  prints.oneline_weather_data(city)
   return
 end
 

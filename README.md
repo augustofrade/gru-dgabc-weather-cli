@@ -18,10 +18,10 @@ Display only daily weather:
 gru main.lua --daily-only
 ```
 
-Minimal display of current weather data:
+oneline display of current weather data:
 
 ```zsh
-gru main.lua --minimal --log false
+gru main.lua --oneline --log false
 # Mauá  🌤️ 24.0°C  🌫️  Névoa de fumaça
 ```
 
@@ -33,9 +33,9 @@ gru main.lua --minimal --log false
 - `--today`: Displays only the current day. Takes precedence over `--tomorrow`.
 - `--daily-only`: Prints only daily weather data, skipping hourly data.
 - `--city | -c`: Filters the provided city. Valid values are in the [Cities](#cities) section.
-- `--skip-cache`: Skips cached data.
+- `--skipcache`: Skips cached data.
 - `--benchmark`: Benchmarks execution.
-- `--minimal | --now`: Minimal display of current weather data in the `<city> <temperature> <condition>` format.
+- `--oneline`: oneline display of current weather data in the `<city> <temperature> <condition>` format.
 - `--log`: Whether the program should log. Defaults to `true`.
 
 ## Global installation
