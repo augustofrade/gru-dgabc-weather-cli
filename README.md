@@ -14,9 +14,11 @@ gru main.lua --tomorrow --hour 12h
 
 ### Options:
 
-- `--hour|-h`: Filters days by hour. Expects the 24h format, ex: `--hour 15h`.
-- `--day|-d`: Filters the passed day. Expects the day of the month up to two following days, ex: `--day 20`.
+- `--hour | -h`: Filters days by hour. Expects the 24h format, ex: `--hour 15h`.
+- `--day | -d`: Filters the provided day. Expects the day of the month up to two following days, ex: `--day 20`.
 - `--tomorrow`: Prints only the following day. Overwrites the `--day` option.
+- `--city | -c`: Filters the provided city. Valid values are in the [Cities](#cities) section.
+- `--skip-cache`: Skips cached data.
 
 ## Global installation
 
@@ -32,3 +34,15 @@ func gru_temp() {
 
 alias temp=gru_temp
 ```
+
+## Cities
+
+This API works for the following cities in the state of São Paulo:
+
+- Santo André
+- São Caetano
+- Mauá
+- Diadema
+- Rio Grande da Serra
+- São Bernardo
+- Ribeirão Pires

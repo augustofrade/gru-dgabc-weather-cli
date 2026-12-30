@@ -14,6 +14,11 @@ local get_tomorrow = function()
   return tomorrow
 end
 
+local log = function(s)
+  print(gru.colors.light_black(s))
+end
+
 return {
-  get_tomorrow = get_tomorrow
+  get_tomorrow = get_tomorrow,
+  log = log
 }
