@@ -6,34 +6,42 @@ This was made for fun and to showcase Gru's capabilities.
 
 ## Usage
 
-To filter the temperature of the following day at a specific time:
+Display weather of the following day at a specific time:
 
 ```zsh
 gru main.lua --tomorrow --hour 12h
 ```
 
+Display only daily weather:
+
+```zsh
+gru main.lua --daily-only
+```
+
 ### Options:
 
-- `--hour | -h`: Filters days by hour. Expects the 24h format, ex: `--hour 15h`.
-- `--day | -d`: Filters the provided day. Expects the day of the month up to two following days, ex: `--day 20`.
-- `--tomorrow`: Prints only the following day. Overwrites the `--day` option.
-- `--today`: Prints only the current day. Takes precedence over `--tomorrow`.
+- `--hour | -h`: Displays information only about the provided hour for each day. Expects the 24h format, ex: `--hour 15h`.
+- `--day | -d`: Displays information only about the provided day. Expects the day of the month up to two following days, ex: `--day 20`.
+- `--tomorrow`: Displays only the following day. Overwrites the `--day` option.
+- `--today`: Displays only the current day. Takes precedence over `--tomorrow`.
+- `--daily-only`: Prints only daily weather data, skipping hourly data.
 - `--city | -c`: Filters the provided city. Valid values are in the [Cities](#cities) section.
 - `--skip-cache`: Skips cached data.
+- `--benchmark`: Benchmarks execution.
 
 ## Global installation
 
 Put this in your `.zshrc` or `.bashrc` file:
 
 ```
-func gru_temp() {
+func wtr() {
 	local p=$(pwd)
 	cd <your directory> && gru ./main.lua "$@"
 	cd $p
 
 }
 
-alias temp=gru_temp
+alias wtr=wtr
 ```
 
 ## Cities
