@@ -1,10 +1,12 @@
 # GRU Weather CLI
 
-Weather CLI made with [Gru](https://github.com/augustofrade/gru-lua) for the ABC metropolitan region in the state of São Paulo in Brazil. It uses the public weather resource in Diário do Grande ABC's website, therefore all information is in **Brazilian Portuguese** and temperature in **Celsius**.
+Complete Weather forecast CLI made with [Gru](https://github.com/augustofrade/gru-lua) for the ABC metropolitan region in the state of São Paulo in Brazil. It uses the public weather resource in Diário do Grande ABC's website, therefore it's got a limited [city](#cities) selection, all information is in **Brazilian Portuguese** and temperature in **Celsius**.
 
 This was made for fun and to showcase Gru's capabilities.
 
 ## Usage
+
+> This project requires Gru lua runtime. You can get its latest release [here](https://github.com/augustofrade/gru-lua/releases/latest).
 
 Display weather of the following day at a specific time:
 
@@ -55,11 +57,26 @@ alias wtr=gru_wtr
 
 Use: `wtr <options>`
 
+### Automatic weather data in the terminal
+
+To display the weather data every time you open your terminal,
+[Install it globally](#global-installation) and execute the following. Don't forget to change the [city](#cities)
+filter option and your shell file (`.zshrc`, `.bashrc` etc).
+
+`echo "\nwtr --oneline --log false --city '<city>'" >> ~/.zshrc`
+
+The weather is going to be displayed every time your default shell session is started:
+
+```zsh
+Mauá  💀 33.0°C  ☀️  Ensolarado
+user@linux:~$
+```
+
 ## Cities
 
 This API works for the following cities in the state of São Paulo:
 
-- Santo André
+- Santo André (default, as is the first in the list)
 - São Caetano
 - Mauá
 - Diadema
