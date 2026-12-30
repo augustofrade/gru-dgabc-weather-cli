@@ -34,6 +34,8 @@ local get_args = function()
       goto continue
     end
 
+
+    -- Last argument, treat as flag if no value follows
     if i == #arg then
       v = trim_option(v)
       options[v] = true
@@ -46,14 +48,13 @@ local get_args = function()
       options[v] = true
     elseif is_option(arg[next]) then
       options[v] = true
+      goto continue
+    elseif arg[next] == "true" then
+      options[v] = true
+    elseif arg[next] == "false" then
+      options[v] = false
     else
-      if arg[next] == "true" then
-        options[v] = true
-      elseif arg[next] == "false" then
-        options[v] = false
-      else
-        options[v] = arg[next]
-      end
+      options[v] = arg[next]
     end
     skip_next = true
 
