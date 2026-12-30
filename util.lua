@@ -20,5 +20,6 @@ end
 
 return {
   get_tomorrow = get_tomorrow,
+  get_today = gru.time.now().day,
   log = log
 }

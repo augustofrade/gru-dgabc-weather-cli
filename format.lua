@@ -1,32 +1,49 @@
 local icons = function(key)
-  if key == "Névoa" then
+  key = key:lower()
+  if key == "céu limpo" then
+    return "🔵"
+  elseif string.find(key, "névoa") then
     return "🌫️"
-  elseif key == "Sol" then
+  elseif string.find(key, "sol") then
     return "☀️"
-  elseif string.find(key, "Chuva") then
+  elseif string.find(key, "chuva fraca") or string.find(key, "garoa") then
+    return "🌦️"
+  elseif string.find(key, "chuva") then
     return "🌧️"
-  elseif key == "Nublado" then
+  elseif string.find(key, "nublado") then
     return "☁️"
-  elseif string.find(key, "Trovoada") or string.find(key, "Tempestade") then
+  elseif string.find(key, "trovoada") or string.find(key, "tempestade") then
     return "⛈️"
   end
-  return ""
+
+  return "  "
 end
 
-local temperature_icon = function(temp)
-  temp = tonumber(temp)
-  if temp <= 18 then
-    return "❄️ "
-  elseif temp <= 25 then
-    return "🌤️"
-  elseif temp <= 29 then
-    return "🔥"
-  end
-  return "💀"
-end
 
 local format_temperature = function(temp)
-  return temperature_icon(temp) .. " " .. temp .. "°C"
+  local t = tonumber(temp)
+  local icon = ""
+
+  temp = tostring(temp)
+  if #temp == 2 then
+    temp = temp .. ".0"
+  end
+  temp = temp .. "°C"
+
+  if t <= 18 then
+    icon = "❄️ "
+  elseif t <= 25 then
+    icon = "🌤️ "
+    temp = gru.colors.yellow(temp)
+  elseif t <= 29 then
+    icon = "🔥 "
+    temp = gru.colors.light_red(temp)
+  else
+    icon = "💀 "
+    temp = gru.colors.red(temp)
+  end
+
+  return icon .. temp
 end
 return {
   icons = icons,

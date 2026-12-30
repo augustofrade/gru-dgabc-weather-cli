@@ -17,6 +17,7 @@ gru main.lua --tomorrow --hour 12h
 - `--hour | -h`: Filters days by hour. Expects the 24h format, ex: `--hour 15h`.
 - `--day | -d`: Filters the provided day. Expects the day of the month up to two following days, ex: `--day 20`.
 - `--tomorrow`: Prints only the following day. Overwrites the `--day` option.
+- `--today`: Prints only the current day. Takes precedence over `--tomorrow`.
 - `--city | -c`: Filters the provided city. Valid values are in the [Cities](#cities) section.
 - `--skip-cache`: Skips cached data.
 
