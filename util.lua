@@ -1,0 +1,19 @@
+local get_tomorrow = function()
+  local now = gru.time.now()
+  local tomorrow = now.day() + 1
+
+  local month = now.month()
+  local months_31 = {
+    1, 3, 5, 7, 8, 10, 12
+  }
+  for _, m in ipairs(months_31) do
+    if month == m and tomorrow > 31 then
+      tomorrow = 1
+    end
+  end
+  return tomorrow
+end
+
+return {
+  get_tomorrow = get_tomorrow
+}
