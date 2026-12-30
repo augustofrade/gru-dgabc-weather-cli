@@ -1,6 +1,6 @@
 # GRU Weather CLI
 
-Weather CLI made with [Gru](https://github.com/augustofrade/gru-lua) for the ABC metropolitan region in the state of São Paulo in Brazil. It uses the public weather resource in Diário do Grande ABC's website.
+Weather CLI made with [Gru](https://github.com/augustofrade/gru-lua) for the ABC metropolitan region in the state of São Paulo in Brazil. It uses the public weather resource in Diário do Grande ABC's website, therefore all information is in **Brazilian Portuguese**.
 
 This was made for fun and to showcase Gru's capabilities.
 
@@ -18,7 +18,7 @@ Display only daily weather:
 gru main.lua --daily-only
 ```
 
-### Options:
+### CLI Options:
 
 - `--hour | -h`: Displays information only about the provided hour for each day. Expects the 24h format, ex: `--hour 15h`.
 - `--day | -d`: Displays information only about the provided day. Expects the day of the month up to two following days, ex: `--day 20`.
@@ -34,14 +34,14 @@ gru main.lua --daily-only
 Put this in your `.zshrc` or `.bashrc` file:
 
 ```
-func wtr() {
+func gru_wtr() {
 	local p=$(pwd)
 	cd <your directory> && gru ./main.lua "$@"
 	cd $p
 
 }
 
-alias wtr=wtr
+alias wtr=gru_wtr
 ```
 
 ## Cities
