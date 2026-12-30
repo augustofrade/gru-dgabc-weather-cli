@@ -1,6 +1,6 @@
 # GRU Weather CLI
 
-Weather CLI made with [Gru](https://github.com/augustofrade/gru-lua) for the ABC metropolitan region in the state of São Paulo in Brazil. It uses the public weather resource in Diário do Grande ABC's website, therefore all information is in **Brazilian Portuguese**.
+Weather CLI made with [Gru](https://github.com/augustofrade/gru-lua) for the ABC metropolitan region in the state of São Paulo in Brazil. It uses the public weather resource in Diário do Grande ABC's website, therefore all information is in **Brazilian Portuguese** and temperature in **Celsius**.
 
 This was made for fun and to showcase Gru's capabilities.
 
@@ -18,6 +18,13 @@ Display only daily weather:
 gru main.lua --daily-only
 ```
 
+Minimal display of current weather data:
+
+```zsh
+gru main.lua --minimal --log false
+# Mauá  🌤️ 24.0°C  🌫️  Névoa de fumaça
+```
+
 ### CLI Options:
 
 - `--hour | -h`: Displays information only about the provided hour for each day. Expects the 24h format, ex: `--hour 15h`.
@@ -28,6 +35,8 @@ gru main.lua --daily-only
 - `--city | -c`: Filters the provided city. Valid values are in the [Cities](#cities) section.
 - `--skip-cache`: Skips cached data.
 - `--benchmark`: Benchmarks execution.
+- `--minimal | --now`: Minimal display of current weather data in the `<city> <temperature> <condition>` format.
+- `--log`: Whether the program should log. Defaults to `true`.
 
 ## Global installation
 

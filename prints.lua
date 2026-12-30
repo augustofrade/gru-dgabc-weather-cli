@@ -30,8 +30,15 @@ local print_hourly_weather_data = function(hourly, hour)
   print("  " .. hour .. "    " .. temperature .. "    " .. condition)
 end
 
+local print_minimal_weather_data = function(city)
+  local temp = format.temperature(city.temperatura)
+  local condition = format.icons(city.descricao) .. "  " .. city.descricao
+  print(city.cidade .. "  " .. temp .. "  " .. condition)
+end
+
 return {
   todays_city_header = print_todays_city_header,
   daily_weather_data = print_daily_weather_data,
-  hourly_weather_data = print_hourly_weather_data
+  hourly_weather_data = print_hourly_weather_data,
+  minimal_weather_data = print_minimal_weather_data
 }

@@ -13,23 +13,30 @@ local options = {
   filter_today = args.get_option({ "today" }),
   city = args.get_option({ "c", "city" }),
   skip_cache = args.get_option({ "skip-cache" }),
-  benchmark = args.get_option({ "benchmark" })
+  benchmark = args.get_option({ "benchmark" }),
+  minimal_display = args.get_option({ "now", "minimal" }),
+  log = args.get_option({ "log" }, true)
 }
 
 if options.benchmark then
   gru.runtime.benchmark_execution()
 end
 
+local city = weather.get(options.city, options.skip_cache, options.log)
+if not city then
+  print(gru.colors.light_red("Cidade não encontrada\n"))
+  return
+end
+
+if options.minimal_display then
+  prints.minimal_weather_data(city)
+  return
+end
+
 if options.filter_today then
   options.day = tostring(util.get_today())
 elseif options.filter_tomorrow then
   options.day = tostring(util.get_tomorrow())
-end
-
-local city = weather.get(options.city, options.skip_cache)
-if not city then
-  print(gru.colors.light_red("Cidade não encontrada\n"))
-  return
 end
 
 local date = string.sub(city.data, 1, 10)

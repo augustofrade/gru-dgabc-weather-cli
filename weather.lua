@@ -1,5 +1,3 @@
-local log = require("util").log
-
 local url = "https://www.dgabc.com.br/Content/Noticias/GerarUltimas/clima-weatherapi.json"
 
 local temp_dir = gru.fs.temp_dir()
@@ -38,7 +36,9 @@ local filter_city = function(data, city)
 end
 
 -- Fetch weather data from API or cache
-local get_api = function(city, skip_cache)
+local get_api = function(city, skip_cache, should_log)
+  local log = require("util").logger(should_log)
+
   local cached = get_cached()
   if not skip_cache and cached then
     log("Using cached weather data\n")
