@@ -34,7 +34,7 @@ local filter_city = function(data, city)
     end
   end
 
-  return {}
+  return nil
 end
 
 -- Fetch weather data from API or cache

@@ -13,8 +13,11 @@ local print_todays_city_header = function(city)
 end
 
 
-local print_daily_weather_data = function(daily)
+local print_daily_weather_data = function(daily, skip_weather)
   print("Data: " .. daily.data)
+  -- if skip_weather then
+  --   return
+  -- end
   print("  Condição: " .. format.icons(daily.condicao.descricao) .. "  " .. daily.condicao.descricao)
   print("  Temperatura: ")
   print("    Máxima: " .. format.temperature(daily.maxima))

@@ -8,11 +8,17 @@ local prints = require("prints")
 local options = {
   hour = args.get_option({ "h", "hour" }),
   day = args.get_option({ "d", "day" }),
+  daily_only = args.get_option({ "daily-only" }),
   filter_tomorrow = args.get_option({ "tomorrow" }),
   filter_today = args.get_option({ "today" }),
   city = args.get_option({ "c", "city" }),
-  skip_cache = args.get_option({ "skip-cache" })
+  skip_cache = args.get_option({ "skip-cache" }),
+  benchmark = args.get_option({ "benchmark" })
 }
+
+if options.benchmark then
+  gru.runtime.benchmark_execution()
+end
 
 if options.filter_today then
   options.day = tostring(util.get_today())
@@ -21,6 +27,10 @@ elseif options.filter_tomorrow then
 end
 
 local city = weather.get(options.city, options.skip_cache)
+if not city then
+  print(gru.colors.light_red("Cidade não encontrada\n"))
+  return
+end
 
 local date = string.sub(city.data, 1, 10)
 local hour = string.sub(city.data, 12, 16)
@@ -32,6 +42,13 @@ if options.day == nil or options.day == todays_day then
   -- As the full city data is for the current day only.
   prints.todays_city_header(city)
 end
+
+
+
+------------------------------
+--- Actual Weather Display ---
+------------------------------
+
 
 for i, daily in ipairs(city.previsao) do
   local day = string.sub(daily.data, 9, 10)
@@ -47,7 +64,11 @@ for i, daily in ipairs(city.previsao) do
   if i > 1 then
     -- API returns the same city weather data for the current day,
     -- therefore, print the header only for second and third days
-    prints.daily_weather_data(daily)
+    prints.daily_weather_data(daily, options.hour ~= nil)
+  end
+
+  if options.daily_only then
+    goto continue
   end
 
   print("")
