@@ -33,6 +33,10 @@ if options.oneline_display then
   return
 end
 
+if options.day then
+  options.day = tostring(tonumber(options.day)) -- remove leading zeros
+end
+
 if options.filter_today then
   options.day = tostring(util.get_today())
 elseif options.filter_tomorrow then
@@ -56,9 +60,12 @@ end
 --- Actual Weather Display ---
 ------------------------------
 
+local day_found = false
 
 for i, daily in ipairs(city.previsao) do
   local day = string.sub(daily.data, 9, 10)
+  day = tostring(tonumber(day)) -- remove leading zeros
+
   if options.day and day ~= options.day then
     goto continue
   end
@@ -75,6 +82,7 @@ for i, daily in ipairs(city.previsao) do
   end
 
   if options.daily_only then
+    day_found = true
     goto continue
   end
 
@@ -89,7 +97,11 @@ for i, daily in ipairs(city.previsao) do
     prints.hourly_weather_data(hourly, hour)
     ::continue::
   end
+  day_found = true
   ::continue::
 end
 
+if not day_found then
+  print(gru.colors.light_yellow("Nenhum dado encontrado para o dia especificado."))
+end
 print("")
