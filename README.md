@@ -42,17 +42,10 @@ gru main.lua --oneline --log false
 
 ## Global installation
 
-Put this in your `.zshrc` or `.bashrc` file:
+Execute the following in the project directory, change the shell file if needed (`.zshrc`, `.bashrc`):
 
 ```
-func gru_wtr() {
-	local p=$(pwd)
-	cd <your directory> && gru ./main.lua "$@"
-	cd $p
-
-}
-
-alias wtr=gru_wtr
+echo "\nalias wtr='gru $(pwd)/main.lua \"\$@\"'" >> ~/.zshrc
 ```
 
 Use: `wtr <options>`
